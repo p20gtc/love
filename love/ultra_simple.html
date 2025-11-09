@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>超简单弹窗测试</title>
+    <script>
+        // 最简单的弹窗创建代码
+        function showPopup() {
+            var d = document.createElement('div');
+            d.style.position = 'fixed';
+            d.style.left = '100px';
+            d.style.top = '100px';
+            d.style.width = '300px';
+            d.style.height = '100px';
+            d.style.backgroundColor = 'red';
+            d.style.color = 'white';
+            d.style.fontSize = '20px';
+            d.style.textAlign = 'center';
+            d.style.lineHeight = '100px';
+            d.style.zIndex = '9999';
+            d.innerHTML = '我想你了';
+            document.body.appendChild(d);
+        }
+        
+        // 页面加载完成后执行
+        window.onload = showPopup;
+    </script>
+</head>
+<body>
+    <h1 style="text-align:center; margin-top:200px;">超简单弹窗测试页面</h1>
+    <p style="text-align:center;">如果JavaScript正常工作，左上角应该显示红色弹窗</p>
+    
+    <!-- 静态备用弹窗 -->
+    <div style="position:fixed; left:200px; top:200px; width:200px; height:80px; background-color:blue; color:white; text-align:center; line-height:80px; font-size:16px;">
+        静态备用弹窗
+    </div>
+</body>
+</html>

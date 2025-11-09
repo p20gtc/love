@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>弹窗测试</title>
+    <script language="javascript">
+        // 最简单的弹窗测试
+        window.onload = function() {
+            // 立即创建第一个弹窗
+            var firstPopup = document.createElement('div');
+            firstPopup.style.position = 'fixed';
+            firstPopup.style.left = '100px';
+            firstPopup.style.top = '100px';
+            firstPopup.style.width = '200px';
+            firstPopup.style.height = '80px';
+            firstPopup.style.backgroundColor = 'red';
+            firstPopup.style.color = 'white';
+            firstPopup.style.fontSize = '20px';
+            firstPopup.style.fontFamily = 'Arial';
+            firstPopup.style.textAlign = 'center';
+            firstPopup.style.lineHeight = '80px';
+            firstPopup.style.zIndex = '9999';
+            firstPopup.innerHTML = '我想你了';
+            document.body.appendChild(firstPopup);
+            
+            // 设置定时器创建更多弹窗
+            var count = 1;
+            var maxCount = 200;
+            
+            var timer = setInterval(function() {
+                if(count >= maxCount) {
+                    clearInterval(timer);
+                    return;
+                }
+                
+                var popup = document.createElement('div');
+                popup.style.position = 'fixed';
+                popup.style.left = Math.random() * (window.innerWidth - 200) + 'px';
+                popup.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+                popup.style.width = '200px';
+                popup.style.height = '80px';
+                popup.style.backgroundColor = '#ff6b6b';
+                popup.style.color = 'white';
+                popup.style.fontSize = '18px';
+                popup.style.textAlign = 'center';
+                popup.style.lineHeight = '80px';
+                popup.style.zIndex = '9999';
+                popup.innerHTML = '❤ 我想你了 ❤';
+                
+                document.body.appendChild(popup);
+                count++;
+                
+                // 3秒后移除
+                setTimeout(function() {
+                    if(popup.parentNode) {
+                        popup.parentNode.removeChild(popup);
+                    }
+                }, 3000);
+            }, 100);
+        };
+    </script>
+</head>
+<body>
+    <h1>弹窗测试页面</h1>
+    <p>页面加载后应该会显示弹窗</p>
+</body>
+</html>

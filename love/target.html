@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<!-- 声明文档类型为HTML5 -->
+<html lang="zh-CN">
+<!-- 根元素，设置页面语言为中文简体 -->
+<head>
+    <!-- 元数据区域 -->
+    <meta charset="UTF-8">
+    <!-- 设置字符编码为UTF-8，确保中文等非ASCII字符正确显示 -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 视口设置，确保在移动设备上正确缩放和显示 -->
+    
+    <title>LOVE YING</title>
+    <!-- 页面标题，显示在浏览器标签栏 -->
+    
+    <style>
+        /* 全局样式设置 */
+        body {
+            margin: 0; /* 清除默认边距 */
+            padding: 0; /* 清除默认内边距 */
+            height: 100vh; /* 高度设置为视口高度 */
+            background-image: url('YING背景图.png'); /* 设置背景图片 */
+            background-size: cover; /* 背景图片覆盖整个区域 */
+            background-position: center; /* 背景图片居中 */
+            background-repeat: no-repeat; /* 背景图片不重复 */
+            font-family: Arial, sans-serif; /* 字体设置 */
+            position: relative; /* 相对定位，作为绝对定位元素的参考 */
+            overflow: hidden; /* 隐藏溢出内容 */
+            display: flex; /* 使用弹性布局 */
+            justify-content: center; /* 水平居中内容 */
+            align-items: center; /* 垂直居中内容 */
+        }
+        
+        /* 页面主内容区域 */
+        .main-content {
+            position: relative;
+            z-index: 1; /* 确保在弹窗下方 */
+            text-align: center;
+            color: #333;
+        }
+        
+        /* 提示弹窗基础样式 */
+        .notification {
+            border-radius: 8px; /* 圆角边框 */
+            padding: 15px 20px; /* 调整内边距 */
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3); /* 增强阴影效果 */
+            display: flex; /* 弹性布局 */
+            flex-direction: column; /* 垂直排列 */
+            text-align: center; /* 文字居中 */
+            animation: fadeIn 0.5s ease-out forwards; /* 淡入动画 */
+            width: 70%; /* 增加宽度 */
+            max-width: 230px; /* 缩小最大宽度 */
+            position: relative; /* 相对定位作为参考 */
+            z-index: 9999; /* 确保弹窗在最顶层 */
+        }
+        
+        /* 放大再拍一下的动画定义 - 无透明度变化 */
+        @keyframes fadeIn {
+            0% {
+                opacity: 1;
+                transform: scale(0.7) translateY(30px);
+            }
+            40% {
+                opacity: 1;
+                transform: scale(1.15) translateY(-8px);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(0.95) translateY(3px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        /* 应用动画时延长持续时间 */
+        .notification,
+        .dynamic-notification {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        /* 爱心图标样式 */
+        .heart-icon {
+            color: #ff6b6b; /* 粉红色 */
+            font-size: 20px; /* 增大字体大小 */
+            margin-right: 5px;
+        }
+        
+        /* 收件人文本样式 */
+        .recipient-text {
+            font-size: 16px; /* 字体大小 */
+            font-weight: bold; /* 粗体 */
+        }
+        
+        /* 头部信息容器 */
+        .header-info {
+            position: absolute;
+            top: 2px; /* 稍微调整顶部位置 */
+            left: 15px; /* 左侧距离 */
+            display: flex;
+            align-items: center;
+            z-index: 10000; /* 确保在最上层 */
+        }
+        
+        /* 提示文字样式 */
+        .notification-text {
+            color: #333; /* 深灰色文字 */
+            font-size: 16px; /* 稍微减小字体大小 */
+            font-weight: bold; /* 粗体样式 */
+            margin-top: 20px; /* 减少顶部边距 */
+            padding: 8px 0; /* 减少内边距 */
+        }
+        
+        /* 颜色主题定义 - 通用分隔线和上方区域样式 */
+        .notification::before {
+            content: '';
+            position: absolute;
+            top: 28px; /* 降低分割线位置 */
+            left: 0;
+            right: 0;
+            height: 1px; /* 分隔线粗细 */
+            z-index: 9999; /* 确保层级正确 */
+        }
+        
+        .notification::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 28px; /* 降低填充高度 */
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            z-index: 9998; /* 确保在分隔线之下 */
+        }
+        
+        /* 蓝色主题 - 极淡雅 */
+        .theme-blue {
+            background-color: #fafdff; /* 极浅蓝色背景 */
+        }
+        .theme-blue::before {
+            background-color: #cce7ff; /* 极淡蓝色分隔线 */
+        }
+        .theme-blue::after {
+            background-color: #f0f8ff; /* 极淡蓝色填充 */
+        }
+        .theme-blue .recipient-text {
+            color: #90caf9; /* 极淡蓝色文字 */
+        }
+        
+        /* 粉色主题 - 极淡雅 */
+        .theme-pink {
+            background-color: #fffafb; /* 极浅粉色背景 */
+        }
+        .theme-pink::before {
+            background-color: #f8cce7; /* 极淡粉色分隔线 */
+        }
+        .theme-pink::after {
+            background-color: #fff0f5; /* 极淡粉色填充 */
+        }
+        .theme-pink .recipient-text {
+            color: #f4b7d9; /* 极淡粉色文字 */
+        }
+        
+        /* 绿色主题 - 极淡雅 */
+        .theme-green {
+            background-color: #fafff0; /* 极浅绿色背景 */
+        }
+        .theme-green::before {
+            background-color: #d9f7be; /* 极淡绿色分隔线 */
+        }
+        .theme-green::after {
+            background-color: #f1fcf1; /* 极淡绿色填充 */
+        }
+        .theme-green .recipient-text {
+            color: #a5d6a7; /* 极淡绿色文字 */
+        }
+        
+        /* 黄色主题 - 极淡雅 */
+        .theme-yellow {
+            background-color: #fffef0; /* 极浅黄色背景 */
+        }
+        .theme-yellow::before {
+            background-color: #fdf6b2; /* 极淡黄色分隔线 */
+        }
+        .theme-yellow::after {
+            background-color: #fffde7; /* 极淡黄色填充 */
+        }
+        .theme-yellow .recipient-text {
+            color: #ffeb3b; /* 极淡黄色文字 */
+        }
+        
+        /* 紫色主题 - 极淡雅 */
+        .theme-purple {
+            background-color: #fdfaff; /* 极浅紫色背景 */
+        }
+        .theme-purple::before {
+            background-color: #e1bee7; /* 极淡紫色分隔线 */
+        }
+        .theme-purple::after {
+            background-color: #f3e5f5; /* 极淡紫色填充 */
+        }
+        .theme-purple .recipient-text {
+            color: #ce93d8; /* 极淡紫色文字 */
+        }
+        
+        /* 橙色主题 - 极淡雅 */
+        .theme-orange {
+            background-color: #fff8f0; /* 极浅橙色背景 */
+        }
+        .theme-orange::before {
+            background-color: #ffecb3; /* 极淡橙色分隔线 */
+        }
+        .theme-orange::after {
+            background-color: #fff3e0; /* 极淡橙色填充 */
+        }
+        .theme-orange .recipient-text {
+            color: #ffcc80; /* 极淡橙色文字 */
+        }
+        
+        /* 动态生成的弹窗样式 - 实现随机位置 */
+        .dynamic-notification {
+            position: fixed;
+            z-index: 9999;
+            animation: fadeIn 0.5s ease-out forwards;
+            cursor: pointer; /* 鼠标悬停效果 */
+            transition: transform 0.3s ease;
+        }
+        
+        .dynamic-notification:hover {
+            transform: scale(1.05); /* 悬停放大效果 */
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .notification {
+                width: 80%;
+                max-width: 200px;
+                padding: 12px 16px;
+            }
+            
+            .heart-icon {
+                font-size: 18px;
+            }
+            
+            .notification-text {
+                font-size: 16px;
+            }
+            
+            .main-content h1 {
+                font-size: 28px;
+            }
+            
+            .main-content p {
+                font-size: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .notification {
+                width: 85%;
+                max-width: 180px;
+                padding: 10px 15px;
+            }
+            
+            .heart-icon {
+                font-size: 16px;
+            }
+            
+            .notification-text {
+                font-size: 14px;
+            }
+            
+            .main-content h1 {
+                font-size: 24px;
+            }
+            
+            .main-content p {
+                font-size: 14px;
+            }
+        }
+    </style>
+    
+    <script language="javascript">
+        // 修复后的弹窗系统
+        window.onload = function() {
+            // 情感短语数组
+            const loveMessages = [
+                "我好想你", "我会一直爱你", "我爱你", "多喝水哦～", "保持微笑呀",
+                "每天都要元气满满", "记得吃水果", "保持好心情", "好好爱自己", "我想你了",
+                "梦想成真", "期待下一次见面", "金榜题名", "顺顺利利", "早点休息",
+                "愿所有烦恼都消失", "别熬夜", "今天过得开心嘛", "天冷了，多穿衣服", "早餐记得吃",
+                "天凉别穿太薄哦", "出门记得带钥匙呀", "累了就休息会呦", "今天也要保持好心情呀", "委屈了就和我说没关系",
+                "口渴了就赶紧喝口水呀", "睡觉记得盖好被子", "偶尔休息一下也可以的", "愿你每天都顺顺利利的", "别给自己太多压力",
+                "下雨别忘了带伞", "今天也要开开心心的呀", "你值得所有美好哦", "想和你一起逛逛街", "出门记得检查包包呀",
+                "希望你今天轻松点哦", "我在等你忙完的消息呀", "出门记得带纸巾呀", "累了就睡会儿", "你值得被好好对待",
+                "别焦虑，一切都会好的", "想和你一起看电影", "希望你今天没压力哦", "今天也要快快乐乐的呀"
+            ];
+            
+            // 颜色主题数组
+            const colorThemes = [
+                'theme-blue',
+                'theme-pink',
+                'theme-green',
+                'theme-yellow',
+                'theme-purple',
+                'theme-orange'
+            ];
+            
+            // 创建单个随机位置弹窗的函数
+            function createRandomPopup(index) {
+                // 创建弹窗容器
+                const popup = document.createElement('div');
+                
+                // 随机选择一个颜色主题
+                const randomTheme = colorThemes[Math.floor(Math.random() * colorThemes.length)];
+                popup.className = `notification dynamic-notification ${randomTheme}`;
+                
+                // 生成随机位置 - 确保在视口范围内且有边距
+                const popupWidth = 230; // 弹窗最大宽度（已缩小）
+                const popupHeight = 100; // 估计的弹窗高度（按比例缩小）
+                const maxLeft = window.innerWidth - popupWidth - 20;
+                const maxTop = window.innerHeight - popupHeight - 20;
+                const randomLeft = Math.max(20, Math.floor(Math.random() * maxLeft));
+                const randomTop = Math.max(20, Math.floor(Math.random() * maxTop));
+                
+                // 设置随机位置
+                popup.style.left = randomLeft + 'px';
+                popup.style.top = randomTop + 'px';
+                
+                // 创建头部信息容器
+                const headerInfo = document.createElement('div');
+                headerInfo.className = 'header-info';
+                
+                // 创建爱心图标
+                const heartIcon = document.createElement('div');
+                heartIcon.className = 'heart-icon';
+                heartIcon.textContent = '❤';
+                
+                // 创建收件人文本
+                const recipientText = document.createElement('div');
+                recipientText.className = 'recipient-text';
+                recipientText.textContent = 'To.颖';
+                
+                // 组装头部信息
+                headerInfo.appendChild(heartIcon);
+                headerInfo.appendChild(recipientText);
+                
+                // 从数组中随机选择一条短语
+                const randomMessage = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+                
+                // 创建文本内容
+                const textContent = document.createElement('div');
+                textContent.className = 'notification-text';
+                textContent.textContent = randomMessage;
+                
+                // 组合元素
+                popup.appendChild(headerInfo);
+                popup.appendChild(textContent);
+                
+                // 添加到页面
+                document.body.appendChild(popup);
+                
+                // 添加点击事件 - 点击时移除弹窗
+                popup.addEventListener('click', function() {
+                    if (popup.parentNode) {
+                        popup.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                        popup.style.opacity = '0';
+                        popup.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            if (popup.parentNode) {
+                                popup.parentNode.removeChild(popup);
+                            }
+                        }, 300);
+                    }
+                });
+                
+                return popup;
+            }
+            
+            // 开始创建弹窗的函数
+            function startCreatingPopups() {
+                // 立即创建第一批弹窗
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        createRandomPopup(i);
+                    }, i * 150); // 间隔0.15秒
+                }
+                
+                // 设置定时器继续创建更多弹窗
+                let count = 20;
+                const maxPopups = 520;
+                const fixedInterval = 150; // 固定间隔时间0.15秒
+                
+                function createNextPopup() {
+                    if (count >= maxPopups) {
+                        return;
+                    }
+                    
+                    // 创建新弹窗
+                    createRandomPopup(count);
+                    count++;
+                    
+                    // 固定间隔时间创建下一个弹窗
+                    setTimeout(createNextPopup, fixedInterval);
+                }
+                
+                // 开始创建剩余弹窗
+                setTimeout(createNextPopup, 2000);
+            }
+            
+            // 页面加载后直接开始创建弹窗
+            startCreatingPopups();
+            
+            // 监听窗口大小变化，确保良好体验
+            window.addEventListener('resize', function() {
+                // 可以根据需要调整窗口大小变化时的逻辑
+            });
+            
+            // 添加背景图片加载失败处理
+            const checkBackgroundImage = () => {
+                const body = document.body;
+                const style = window.getComputedStyle(body);
+                const backgroundImage = style.backgroundImage;
+                
+                // 如果背景图加载失败，添加备用样式
+                if (backgroundImage && backgroundImage.includes('none')) {
+                    body.style.backgroundColor = '#ffecf0';
+                    body.style.backgroundImage = 'none';
+                    // 添加一些CSS动画作为备用效果
+                    const addBackupBackground = () => {
+                        const div = document.createElement('div');
+                        div.style.cssText = `
+                            position: fixed;
+                            top: 50%;
+                            left: 50%;
+                            width: 300px;
+                            height: 300px;
+                            background: radial-gradient(circle, rgba(255,107,107,0.1) 0%, rgba(255,107,107,0) 70%);
+                            transform: translate(-50%, -50%);
+                            z-index: 0;
+                            animation: pulse 4s infinite ease-in-out;
+                        `;
+                        document.body.appendChild(div);
+                    };
+                    
+                    // 添加脉冲动画
+                    const styleSheet = document.createElement('style');
+                    styleSheet.textContent = `
+                        @keyframes pulse {
+                            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+                            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.8; }
+                        }
+                    `;
+                    document.head.appendChild(styleSheet);
+                    
+                    addBackupBackground();
+                }
+            };
+            
+            // 延迟检查背景图片
+            setTimeout(checkBackgroundImage, 1000);
+        };
+    </script>
+</head>
+<body>
+    <!-- 页面主内容 -->
+    <div class="main-content">
+    </div>
+    
+    <!-- 音频元素 -->
+    <audio id="bgMusic" loop>
+        <source src="a.mp3" type="audio/mpeg">
+        您的浏览器不支持音频元素。
+    </audio>
+    
+    <script>
+        // 页面加载完成后播放音频
+        window.addEventListener('DOMContentLoaded', function() {
+            const bgMusic = document.getElementById('bgMusic');
+            bgMusic.play().catch(error => {
+                console.log('音频播放失败:', error);
+                // 如果自动播放失败，可以提示用户交互后再播放
+                const playMusicOnInteraction = () => {
+                    bgMusic.play().catch(err => {
+                        console.log('用户交互后音频播放仍失败:', err);
+                    });
+                    // 移除事件监听器，避免重复触发
+                    document.removeEventListener('click', playMusicOnInteraction);
+                    document.removeEventListener('touchstart', playMusicOnInteraction);
+                };
+                // 添加用户交互事件监听器
+                document.addEventListener('click', playMusicOnInteraction);
+                document.addEventListener('touchstart', playMusicOnInteraction);
+            });
+        });
+    </script>
+</body>
+</html>

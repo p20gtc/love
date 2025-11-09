@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- 声明文档类型为HTML5 -->
+<html lang="zh-CN">
+<!-- 根元素，设置页面语言为中文简体 -->
+<head>
+    <!-- 元数据区域 -->
+    <meta charset="UTF-8">
+    <!-- 设置字符编码为UTF-8，确保中文等非ASCII字符正确显示 -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 视口设置，确保在移动设备上正确缩放和显示 -->
+    
+    <title>LOVE YING</title>
+    <!-- 页面标题，显示在浏览器标签栏 -->
+    
+    <style>
+        /* 全局样式设置 */
+        body {
+            margin: 0; /* 清除默认边距 */
+            padding: 0; /* 清除默认内边距 */
+            display: flex; /* 使用弹性布局 */
+            justify-content: center; /* 水平居中内容 */
+            align-items: center; /* 垂直居中内容 */
+            height: 100vh; /* 高度设置为视口高度 */
+            background-image: url('YING背景图.png'); /* 设置背景图片 */
+            background-size: cover; /* 背景图片覆盖整个区域 */
+            background-position: center; /* 背景图片居中 */
+            background-repeat: no-repeat; /* 背景图片不重复 */
+            font-family: Arial, sans-serif; /* 字体设置 */
+            position: relative; /* 相对定位，作为绝对定位元素的参考 */
+            overflow: hidden; /* 隐藏溢出内容 */
+        }
+        
+
+        
+        /* 礼物弹窗样式 */
+        .gift-dialog {
+            background-color: white; /* 白色背景 */
+            border-radius: 8px; /* 圆角边框 */
+            padding: 15px; /* 内边距 */
+            width: 90%; /* 响应式宽度 */
+            max-width: 350px; /* 最大宽度 */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* 阴影效果 */
+            animation: jumpIn 0.5s ease-out forwards; /* 应用跳跃进入动画 */
+            z-index: 10; /* 层级为10，确保在背景文字之上 */
+        }
+        
+        /* 跳跃进入动画定义 */
+        @keyframes jumpIn {
+            0% { /* 动画起始状态 */
+                opacity: 0; /* 完全透明 */
+                transform: translateY(30px) scale(0.8); /* 下方30px并缩小 */
+            }
+            70% { /* 动画中间状态 */
+                transform: translateY(-10px) scale(1.03); /* 上方10px并稍微放大 */
+            }
+            100% { /* 动画结束状态 */
+                opacity: 1; /* 完全不透明 */
+                transform: translateY(0) scale(1); /* 回到原位并恢复正常大小 */
+            }
+        }
+        
+        /* 弹窗标题样式 */
+        .gift-title {
+            color: #9c27b0; /* 紫色文字 */
+            font-size: 16px; /* 字体大小 */
+            font-weight: bold; /* 粗体 */
+            margin-bottom: 12px; /* 底部外边距 */
+        }
+        
+        /* 弹窗消息样式 */
+        .gift-message {
+            color: #333; /* 深灰色文字 */
+            font-size: 13px; /* 字体大小 */
+            margin-bottom: 16px; /* 底部外边距 */
+        }
+        
+        /* 按钮样式 */
+        .gift-button {
+            background-color: #2196f3; /* 蓝色背景 */
+            color: white; /* 白色文字 */
+            border: none; /* 无边框 */
+            padding: 7px 14px; /* 内边距 */
+            border-radius: 4px; /* 圆角边框 */
+            cursor: pointer; /* 鼠标指针变为手型 */
+            font-size: 13px; /* 字体大小 */
+            float: right; /* 右浮动 */
+        }
+        
+        /* 按钮悬停效果 */
+        .gift-button:hover {
+            background-color: #1976d2; /* 悬停时变为深蓝色 */
+        }
+        
+        /* 弹窗关闭动画 - 缩小+淡出 */
+        @keyframes shrinkOut {
+            0% { /* 动画起始状态 */
+                opacity: 1; /* 完全不透明 */
+                transform: scale(1); /* 原始大小 */
+            }
+            100% { /* 动画结束状态 */
+                opacity: 0; /* 完全透明 */
+                transform: scale(0.8); /* 缩小到80% */
+            }
+        }
+        
+        /* 关闭动画类 */
+        .gift-dialog.closing {
+            animation: shrinkOut 0.3s ease-in forwards; /* 应用缩小淡出动画 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 礼物弹窗容器 -->
+    <div class="gift-dialog">
+        <div class="gift-title">🎁 神秘礼物</div>
+        <div class="gift-message">送你唯一礼物，确定要打开吗？</div>
+        <button class="gift-button">确定</button>
+    </div>
+    
+    <script>
+        // 获取元素
+        const giftDialog = document.querySelector('.gift-dialog');
+        const giftButton = document.querySelector('.gift-button');
+        
+        // 添加点击事件监听器
+        giftButton.addEventListener('click', function() {
+            // 添加关闭动画类
+            giftDialog.classList.add('closing');
+            
+            // 动画结束后执行页面跳转
+            // 动画时长为0.3秒，与CSS中的shrinkOut动画保持一致
+            setTimeout(() => {
+                // 跳转到目标页面，保持背景视觉一致性
+                window.location.href = 'target.html';
+            }, 300);
+        });
+    </script>
+</body>
+</html>

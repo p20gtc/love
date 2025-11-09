@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试页面</title>
+    <script>
+        // 测试JavaScript是否正常执行
+        alert('JavaScript正在执行！');
+        
+        // 直接操作DOM创建元素
+        document.addEventListener('DOMContentLoaded', function() {
+            // 创建一个固定定位的弹窗
+            var popup = document.createElement('div');
+            popup.style.position = 'fixed';
+            popup.style.left = '50px';
+            popup.style.top = '50px';
+            popup.style.width = '300px';
+            popup.style.height = '150px';
+            popup.style.backgroundColor = '#ff6b6b';
+            popup.style.color = 'white';
+            popup.style.fontSize = '24px';
+            popup.style.textAlign = 'center';
+            popup.style.lineHeight = '150px';
+            popup.style.zIndex = '9999';
+            popup.style.borderRadius = '10px';
+            popup.style.boxShadow = '0 0 20px rgba(0,0,0,0.5)';
+            popup.innerHTML = '❤ 我想你了 ❤';
+            
+            // 添加到body
+            document.body.appendChild(popup);
+        });
+    </script>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f0f0f0;">
+    <h1 style="text-align: center; margin-top: 200px; color: #333;">测试页面 - 请查看左上角是否有红色弹窗</h1>
+    
+    <!-- 直接在HTML中添加一个静态弹窗作为备用 -->
+    <div style="position:fixed; left:100px; top:200px; width:200px; height:100px; background-color:green; color:white; font-size:18px; text-align:center; line-height:100px; z-index:10000; border-radius:8px;">
+        静态弹窗示例
+    </div>
+</body>
+</html>

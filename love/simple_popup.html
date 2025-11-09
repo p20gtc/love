@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>简单弹窗测试</title>
+</head>
+<body>
+    <script>
+        // 立即执行的弹窗创建代码
+        setTimeout(function() {
+            var d = document.createElement('div');
+            d.style.position = 'fixed';
+            d.style.left = '50px';
+            d.style.top = '50px';
+            d.style.width = '300px';
+            d.style.height = '100px';
+            d.style.backgroundColor = 'blue';
+            d.style.color = 'white';
+            d.style.fontSize = '24px';
+            d.style.textAlign = 'center';
+            d.style.lineHeight = '100px';
+            d.style.zIndex = '9999';
+            d.innerHTML = '这是一个测试弹窗';
+            document.body.appendChild(d);
+        }, 100);
+    </script>
+    <h1 style="text-align: center; margin-top: 200px;">请查看是否有弹窗显示在左上角</h1>
+</body>
+</html>

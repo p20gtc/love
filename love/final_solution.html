@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>最终弹窗解决方案</title>
+    <style type="text/css">
+        /* 简单的弹窗样式 */
+        .popup {
+            position: fixed;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.5);
+        }
+    </style>
+    <script type="text/javascript">
+        // 确保页面加载完成后执行
+        window.onload = function() {
+            // 立即创建第一个弹窗
+            createPopup(100, 100);
+            createPopup(300, 150);
+            createPopup(500, 200);
+            createPopup(200, 300);
+            createPopup(400, 350);
+            
+            // 设置定时器每隔100毫秒创建一个新弹窗
+            var popupCount = 5;
+            var maxPopups = 200;
+            
+            var popupTimer = setInterval(function() {
+                if (popupCount >= maxPopups) {
+                    clearInterval(popupTimer);
+                    return;
+                }
+                
+                // 随机位置
+                var x = Math.floor(Math.random() * (window.innerWidth - 200));
+                var y = Math.floor(Math.random() * (window.innerHeight - 100));
+                
+                createPopup(x, y);
+                popupCount++;
+            }, 100);
+        };
+        
+        // 创建弹窗函数
+        function createPopup(x, y) {
+            var popup = document.createElement('div');
+            popup.className = 'popup';
+            popup.style.left = x + 'px';
+            popup.style.top = y + 'px';
+            popup.innerHTML = '❤ 我想你了 ❤';
+            
+            document.body.appendChild(popup);
+            
+            // 3秒后移除弹窗
+            setTimeout(function() {
+                if (popup.parentNode) {
+                    popup.parentNode.removeChild(popup);
+                }
+            }, 3000);
+        }
+    </script>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f9f9f9;">
+    <h1 style="text-align: center; margin-top: 150px; color: #333;">弹窗展示页面</h1>
+    <p style="text-align: center; color: #666;">页面上应该会显示多个红色弹窗，每个弹窗会在3秒后消失</p>
+    
+    <!-- 立即显示的静态弹窗，确保至少有内容可见 -->
+    <div style="position:fixed; left:250px; top:100px; width:200px; height:80px; background-color:#ff6b6b; color:white; font-size:18px; text-align:center; line-height:80px; z-index:10000; border-radius:10px; box-shadow:0 4px 15px rgba(255,107,107,0.5);">
+        ❤ 我想你了 ❤
+    </div>
+</body>
+</html>

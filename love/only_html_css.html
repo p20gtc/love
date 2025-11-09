@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>仅HTML和CSS弹窗测试</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: Arial; background-color: #f0f0f0; }
+        .popup { 
+            position: fixed; 
+            background-color: #ff0000; 
+            color: white; 
+            padding: 15px 25px; 
+            font-size: 18px; 
+            font-weight: bold; 
+            border-radius: 10px; 
+            z-index: 9999; 
+        }
+    </style>
+</head>
+<body>
+    <!-- 多个静态弹窗，使用不同的位置 -->
+    <div class="popup" style="left: 50px; top: 50px;">我想你了1</div>
+    <div class="popup" style="left: 300px; top: 100px;">我想你了2</div>
+    <div class="popup" style="left: 150px; top: 200px;">我想你了3</div>
+    <div class="popup" style="left: 400px; top: 150px;">我想你了4</div>
+    <div class="popup" style="left: 200px; top: 300px;">我想你了5</div>
+    <div class="popup" style="left: 100px; top: 400px;">我想你了6</div>
+    <div class="popup" style="left: 350px; top: 350px;">我想你了7</div>
+    <div class="popup" style="left: 250px; top: 250px;">我想你了8</div>
+    <div class="popup" style="left: 500px; top: 200px;">我想你了9</div>
+    <div class="popup" style="left: 150px; top: 150px;">我想你了10</div>
+    
+    <!-- 页面中心的文本说明 -->
+    <h1 style="text-align: center; margin-top: 450px; color: #333;">
+        如果能看到多个红色弹窗，说明静态HTML和CSS正常工作
+    </h1>
+</body>
+</html>
